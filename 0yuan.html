@@ -2223,6 +2223,9 @@ function aggregateBy(records, groupKey, orderFn) {
 
 function fmtInt(n) { return (n || 0).toLocaleString('zh-CN'); }
 function fmtPct(v) { return (v * 100).toFixed(1) + '%'; }
+function isConvRate(name) { return /转化率|转率|转低率|转正率/.test(name || ''); }
+function fmtRate(v) { return (v * 100).toFixed(2) + '%'; }
+function fmtRateBy(name, v) { return isConvRate(name) ? fmtRate(v) : fmtPct(v); }
 function fmtPctVal(v) { return (v * 100).toFixed(1); }
 // 全局 Tooltip 格式化：率值统一显示 X.X%（按系列名含"率/占比"或数值 0-1 判断），其余显示整数
 function tooltipAxisPctFormatter(params) {
@@ -2235,7 +2238,7 @@ function tooltipAxisPctFormatter(params) {
     if (typeof v === 'object' && v !== null && 'value' in v) v = v.value;
     var disp;
     if (nm.indexOf('率') >= 0 || nm.indexOf('占比') >= 0) {
-      disp = (typeof v === 'number' ? (v * 100).toFixed(1) + '%' : v);
+      disp = (typeof v === 'number' ? (isConvRate(nm) ? fmtRate(v) : (v * 100).toFixed(1) + '%') : v);
     } else if (typeof v === 'number' && v > 0 && v < 1 && v % 1 !== 0) {
       disp = (v * 100).toFixed(1) + '%';
     } else if (typeof v === 'number') {
@@ -2253,7 +2256,7 @@ function tooltipItemPctFormatter(p) {
   var v = p.value;
   if (v && typeof v === 'object' && 'value' in v) v = v.value;
   var disp;
-  if (sn && (sn.indexOf('率') >= 0 || sn.indexOf('占比') >= 0)) disp = (typeof v === 'number' ? (v * 100).toFixed(1) + '%' : v);
+  if (sn && (sn.indexOf('率') >= 0 || sn.indexOf('占比') >= 0)) disp = (typeof v === 'number' ? (isConvRate(sn) ? fmtRate(v) : (v * 100).toFixed(1) + '%') : v);
   else if (typeof v === 'number') disp = fmtInt(v);
   else disp = v;
   return (p.marker || '') + nm + '：' + disp;
@@ -2450,7 +2453,7 @@ function renderTrend(records) {
     xAxis: { type: 'category', data: pNames, axisLabel: { rotate: 30, fontSize: 12, fontWeight: 600, color: '#1e293b', interval: 0, margin: 12 }, axisLine: { lineStyle: { color: '#94a3b8' } } },
     yAxis: [
       { type: 'value', name: '在班人次', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => fmtInt(v), fontSize: 11 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } } },
-      { type: 'value', name: '转化率', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => (v*100).toFixed(1)+'%', fontSize: 11 }, splitLine: { show: false } }
+      { type: 'value', name: '转化率', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => (v*100).toFixed(2)+'%', fontSize: 11 }, splitLine: { show: false } }
     ],
     series: [
       {
@@ -2461,7 +2464,7 @@ function renderTrend(records) {
       },
       {
         name: '人次转化率', type: 'line', yAxisIndex: 1, data: periods.map(p => p.人次转化率),
-        label: { show: true, formatter: p => fmtPct(p.value), color: '#b45309', fontSize: 11 , fontWeight: 'bold' },
+        label: { show: true, formatter: p => fmtRate(p.value), color: '#b45309', fontSize: 11 , fontWeight: 'bold' },
         itemStyle: { color: CHART_COLORS.accent }, lineStyle: { width: 3, shadowBlur: 8, shadowColor: 'rgba(245,158,11,0.3)' },
         symbol: 'circle', symbolSize: 8, areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(245,158,11,0.25)'},{offset:1,color:'rgba(245,158,11,0.02)'}]) }
       },
@@ -2481,7 +2484,7 @@ function renderTrend(records) {
         name: '转率均线', type: 'line', yAxisIndex: 1,
         data: periods.map(() => safeDiv(periods.reduce((s, p) => s + p.转低人次, 0), periods.reduce((s, p) => s + p.转化在班, 0))),
         symbol: 'none', lineStyle: { color: '#ef4444', width: 2, type: 'dashed' },
-        label: { show: true, position: 'end', formatter: p => '均线 ' + fmtPct(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 }
+        label: { show: true, position: 'end', formatter: p => '均线 ' + fmtRate(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 }
       }
     ]
   });
@@ -3029,7 +3032,7 @@ function renderTrendDrill(dimKey) {
       formatter: function(params) {
         var idx = params[0].dataIndex;
         var e = entries[idx];
-        return '<b>' + e.key + '</b><br/>在班人次: ' + fmtInt(e.leads) + ' (' + fmtPct(e.pct) + ')<br/>转化率: ' + fmtPct(e.rate) + '<br/>首讲出勤率: ' + fmtPct(e.attendL1Rate) + '<br/>首讲完课率: ' + fmtPct(e.finishL1Rate) + '<br/>出勤转化率: ' + fmtPct(e.attendConvRate);
+        return '<b>' + e.key + '</b><br/>在班人次: ' + fmtInt(e.leads) + ' (' + fmtPct(e.pct) + ')<br/>转化率: ' + fmtRate(e.rate) + '<br/>首讲出勤率: ' + fmtPct(e.attendL1Rate) + '<br/>首讲完课率: ' + fmtPct(e.finishL1Rate) + '<br/>出勤转化率: ' + fmtRate(e.attendConvRate);
       }
     },
     legend: { data: ['在班人次', '转化率', '首讲出勤率', '出勤转化率'], bottom: 6, textStyle: { fontSize: 10 } },
@@ -3066,9 +3069,9 @@ function renderTrendDrill(dimKey) {
   // Render table
   var tableHtml = '<table class="dday-drill-table"><thead><tr><th>' + dimLabel + '</th><th>在班人次</th><th>占比</th><th>转化率</th><th>首讲出勤率</th><th>首讲完课率</th><th>出勤转化率</th></tr></thead><tbody>';
   entries.forEach(function(e) {
-    tableHtml += '<tr><td onclick="drillTrendToValue(\'' + dimKey + '\',\'' + e.key.replace(/'/g, "\\'") + '\')">' + e.key + '</td><td>' + fmtInt(e.leads) + '</td><td>' + fmtPct(e.pct) + '</td><td>' + fmtPct(e.rate) + '</td><td>' + fmtPct(e.attendL1Rate) + '</td><td>' + fmtPct(e.finishL1Rate) + '</td><td>' + fmtPct(e.attendConvRate) + '</td></tr>';
+    tableHtml += '<tr><td onclick="drillTrendToValue(\'' + dimKey + '\',\'' + e.key.replace(/'/g, "\\'") + '\')">' + e.key + '</td><td>' + fmtInt(e.leads) + '</td><td>' + fmtPct(e.pct) + '</td><td>' + fmtRate(e.rate) + '</td><td>' + fmtPct(e.attendL1Rate) + '</td><td>' + fmtPct(e.finishL1Rate) + '</td><td>' + fmtRate(e.attendConvRate) + '</td></tr>';
   });
-  tableHtml += '<tr class="drill-total"><td>合计</td><td>' + fmtInt(totalLeads) + '</td><td>100.0%</td><td>' + fmtPct(safeDiv(totalConv, totalCb)) + '</td><td>' + fmtPct(safeDiv(totalAttendL1, totalLeads)) + '</td><td>' + fmtPct(safeDiv(totalFinishL1, totalLeads)) + '</td><td>' + fmtPct(safeDiv(totalConv, totalAttendAny)) + '</td></tr>';
+  tableHtml += '<tr class="drill-total"><td>合计</td><td>' + fmtInt(totalLeads) + '</td><td>100.0%</td><td>' + fmtRate(safeDiv(totalConv, totalCb)) + '</td><td>' + fmtPct(safeDiv(totalAttendL1, totalLeads)) + '</td><td>' + fmtPct(safeDiv(totalFinishL1, totalLeads)) + '</td><td>' + fmtRate(safeDiv(totalConv, totalAttendAny)) + '</td></tr>';
   tableHtml += '</tbody></table>';
   document.getElementById('trendDrillTable').innerHTML = tableHtml;
 
@@ -3260,23 +3263,23 @@ function renderTrendDynamic(records) {
         keys.forEach(function(k) {
           var a = agg[k], n = a.在班 || 1;
           var row = [k, fmtInt(n),
-            fmtPct(safeDiv(a._30城,n)), fmtPct(safeDiv(a._2线及以上,n)), fmtPct(safeDiv(a.转低, a._cb)),
+            fmtPct(safeDiv(a._30城,n)), fmtPct(safeDiv(a._2线及以上,n)), fmtRate(safeDiv(a.转低, a._cb)),
             fmtPct(safeDiv(a._加微,n)), fmtPct(safeDiv(a._加过微,n)), fmtPct(safeDiv(a._app登录,n)), fmtPct(safeDiv(a._摸底测,n)),
             fmtPct(safeDiv(a._激活,n)), fmtPct(safeDiv(a._破冰,n)), fmtPct(safeDiv(a._深沟,n)),
             fmtPct(safeDiv(a._首讲出勤,n)), fmtPct(safeDiv(a._首讲完课,n)),
             fmtPct(safeDiv(a._任一出勤,n)), fmtPct(safeDiv(a._任一完课,n)),
-            fmtPct(safeDiv(a.转低, a._任一出勤))];
+            fmtRate(safeDiv(a.转低, a._任一出勤))];
           tableHtml += '<tr>'; row.forEach(function(v) { tableHtml += '<td>' + v + '</td>'; });
           tableHtml += '</tr>';
         });
         var tn = t.在班 || 1;
         var totRow = ['合计', fmtInt(tn),
-          fmtPct(safeDiv(t._30城,tn)), fmtPct(safeDiv(t._2线及以上,tn)), fmtPct(safeDiv(t.转低, t._cb)),
+          fmtPct(safeDiv(t._30城,tn)), fmtPct(safeDiv(t._2线及以上,tn)), fmtRate(safeDiv(t.转低, t._cb)),
           fmtPct(safeDiv(t._加微,tn)), fmtPct(safeDiv(t._加过微,tn)), fmtPct(safeDiv(t._app登录,tn)), fmtPct(safeDiv(t._摸底测,tn)),
           fmtPct(safeDiv(t._激活,tn)), fmtPct(safeDiv(t._破冰,tn)), fmtPct(safeDiv(t._深沟,tn)),
           fmtPct(safeDiv(t._首讲出勤,tn)), fmtPct(safeDiv(t._首讲完课,tn)),
           fmtPct(safeDiv(t._任一出勤,tn)), fmtPct(safeDiv(t._任一完课,tn)),
-          fmtPct(safeDiv(t.转低, t._任一出勤))];
+          fmtRate(safeDiv(t.转低, t._任一出勤))];
         tableHtml += '<tr class="drill-total">'; totRow.forEach(function(v) { tableHtml += '<td>' + v + '</td>'; });
         tableHtml += '</tr></tbody></table>';
         tableEl.innerHTML = tableHtml;
@@ -4057,7 +4060,7 @@ function renderDdayDrill(dimKey) {
       formatter: function(params) {
         var idx = params[0].dataIndex;
         var e = entries[idx];
-        return '<b>' + e.key + '</b><br/>在班人次: ' + fmtInt(e.leads) + ' (' + fmtPct(e.pct) + ')<br/>转化率: ' + fmtPct(e.rate) + '<br/>首讲出勤率: ' + fmtPct(e.attendRate) + '<br/>首讲完课率: ' + fmtPct(e.finishRate);
+        return '<b>' + e.key + '</b><br/>在班人次: ' + fmtInt(e.leads) + ' (' + fmtPct(e.pct) + ')<br/>转化率: ' + fmtRate(e.rate) + '<br/>首讲出勤率: ' + fmtPct(e.attendRate) + '<br/>首讲完课率: ' + fmtPct(e.finishRate);
       }
     },
     legend: { data: ['在班人次', '转化率', '首讲出勤率'], bottom: 6, textStyle: { fontSize: 10 } },
@@ -4091,9 +4094,9 @@ function renderDdayDrill(dimKey) {
   // Render table
   var tableHtml = '<table class="dday-drill-table"><thead><tr><th>' + dimLabel + '</th><th>在班人次</th><th>占比</th><th>转化率</th><th>首讲出勤率</th><th>首讲完课率</th></tr></thead><tbody>';
   entries.forEach(function(e) {
-    tableHtml += '<tr><td onclick="drillToValue(\'' + dimKey + '\',\'' + e.key.replace(/'/g, "\\'") + '\')">' + e.key + '</td><td>' + fmtInt(e.leads) + '</td><td>' + fmtPct(e.pct) + '</td><td>' + fmtPct(e.rate) + '</td><td>' + fmtPct(e.attendRate) + '</td><td>' + fmtPct(e.finishRate) + '</td></tr>';
+    tableHtml += '<tr><td onclick="drillToValue(\'' + dimKey + '\',\'' + e.key.replace(/'/g, "\\'") + '\')">' + e.key + '</td><td>' + fmtInt(e.leads) + '</td><td>' + fmtPct(e.pct) + '</td><td>' + fmtRate(e.rate) + '</td><td>' + fmtPct(e.attendRate) + '</td><td>' + fmtPct(e.finishRate) + '</td></tr>';
   });
-  tableHtml += '<tr class="drill-total"><td>合计</td><td>' + fmtInt(totalLeads) + '</td><td>100.0%</td><td>' + fmtPct(safeDiv(totalConv, totalCb)) + '</td><td>' + fmtPct(safeDiv(totalAttendL1, totalLeads)) + '</td><td>' + fmtPct(safeDiv(totalFinishL1, totalLeads)) + '</td></tr>';
+  tableHtml += '<tr class="drill-total"><td>合计</td><td>' + fmtInt(totalLeads) + '</td><td>100.0%</td><td>' + fmtRate(safeDiv(totalConv, totalCb)) + '</td><td>' + fmtPct(safeDiv(totalAttendL1, totalLeads)) + '</td><td>' + fmtPct(safeDiv(totalFinishL1, totalLeads)) + '</td></tr>';
   tableHtml += '</tbody></table>';
   document.getElementById('ddayDrillTable').innerHTML = tableHtml;
 }
@@ -4111,15 +4114,15 @@ function renderChannel(records) {
       xAxis: { type: 'category', data: channels.map(c => c.key), axisLabel: { rotate: 40, fontSize: 12, fontWeight: 600, color: '#1e293b', interval: 0, margin: 12 }, axisLine: { lineStyle: { color: '#94a3b8' } } },
       yAxis: [
         { type: 'value', name: '在班人次', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => fmtInt(v), fontSize: 11 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } } },
-        { type: 'value', name: '转化率', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => (v*100).toFixed(1)+'%', fontSize: 11 }, splitLine: { show: false } }
+        { type: 'value', name: '转化率', nameTextStyle: { fontSize: 12, fontWeight: 600, color: '#334155' }, nameGap: 50, axisLabel: { formatter: v => (v*100).toFixed(2)+'%', fontSize: 11 }, splitLine: { show: false } }
       ],
       series: [
         { name: '在班人次', type: 'bar', data: channels.map(c => c.在班人次), label: { show: true, position: 'top', formatter: p => fmtInt(p.value), color: '#475569', fontSize: 11 , fontWeight: 'bold' }, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#6b8cf0'},{offset:1,color:'#a5b4fc'}]), borderRadius: [4,4,0,0] }, barMaxWidth: 24 },
-        { name: '人次转化率', type: 'line', yAxisIndex: 1, data: channels.map(c => c.人次转化率), label: { show: true, formatter: p => fmtPct(p.value), color: '#b45309', fontSize: 11 , fontWeight: 'bold' }, itemStyle: { color: CHART_COLORS.accent }, lineStyle: { width: 3, shadowBlur: 6, shadowColor: 'rgba(245,158,11,0.2)' }, symbol: 'circle', symbolSize: 6 },
+        { name: '人次转化率', type: 'line', yAxisIndex: 1, data: channels.map(c => c.人次转化率), label: { show: true, formatter: p => fmtRate(p.value), color: '#b45309', fontSize: 11 , fontWeight: 'bold' }, itemStyle: { color: CHART_COLORS.accent }, lineStyle: { width: 3, shadowBlur: 6, shadowColor: 'rgba(245,158,11,0.2)' }, symbol: 'circle', symbolSize: 6 },
         { name: '转率均线', type: 'line', yAxisIndex: 1,
           data: channels.map(() => safeDiv(channels.reduce((s, c) => s + c.转低人次, 0), channels.reduce((s, c) => s + c.转化在班, 0))),
           symbol: 'none', lineStyle: { color: '#ef4444', width: 2, type: 'dashed' },
-          label: { show: true, position: 'end', formatter: p => '均线 ' + fmtPct(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 }
+          label: { show: true, position: 'end', formatter: p => '均线 ' + fmtRate(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 }
         }
       ]
     });
@@ -4136,8 +4139,8 @@ function renderChannel(records) {
       series: [
         { name: '出勤率(任一讲)', type: 'bar', data: channels.map(c => c.出勤率任一讲), label: { show: true, position: 'top', formatter: p => fmtPct(p.value), fontSize: 11 , fontWeight: 'bold' }, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#5cbf8a'},{offset:1,color:'#94d9b5'}]), borderRadius: [4,4,0,0] }, barMaxWidth: 24 },
         { name: '完课率(任一讲)', type: 'bar', data: channels.map(c => c.完课率任一讲), label: { show: true, position: 'top', formatter: p => fmtPct(p.value), fontSize: 11 , fontWeight: 'bold' }, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#8e6cf0'},{offset:1,color:'#b8a0f8'}]), borderRadius: [4,4,0,0] }, barMaxWidth: 24 },
-        { name: '出勤均线', type: 'line', data: channels.map(() => safeDiv(channels.reduce((s,c)=>s+c.任一讲出勤人数,0), channels.reduce((s,c)=>s+c.在班人次,0))), symbol: 'none', lineStyle: { color: '#ef4444', width: 2, type: 'dashed' }, label: { show: true, position: 'end', formatter: p => '均线 ' + fmtPct(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 } },
-        { name: '完课均线', type: 'line', data: channels.map(() => safeDiv(channels.reduce((s,c)=>s+c.任一讲完课人次,0), channels.reduce((s,c)=>s+c.在班人次,0))), symbol: 'none', lineStyle: { color: '#8b5cf6', width: 2, type: 'dashed' }, label: { show: true, position: 'end', formatter: p => '均线 ' + fmtPct(p.value), color: '#8b5cf6', fontSize: 11, fontWeight: 600 } }
+        { name: '出勤均线', type: 'line', data: channels.map(() => safeDiv(channels.reduce((s,c)=>s+c.任一讲出勤人数,0), channels.reduce((s,c)=>s+c.在班人次,0))), symbol: 'none', lineStyle: { color: '#ef4444', width: 2, type: 'dashed' }, label: { show: true, position: 'end', formatter: p => '均线 ' + fmtRate(p.value), color: '#ef4444', fontSize: 11, fontWeight: 600 } },
+        { name: '完课均线', type: 'line', data: channels.map(() => safeDiv(channels.reduce((s,c)=>s+c.任一讲完课人次,0), channels.reduce((s,c)=>s+c.在班人次,0))), symbol: 'none', lineStyle: { color: '#8b5cf6', width: 2, type: 'dashed' }, label: { show: true, position: 'end', formatter: p => '均线 ' + fmtRate(p.value), color: '#8b5cf6', fontSize: 11, fontWeight: 600 } }
       ]
     });
   }
@@ -4284,7 +4287,7 @@ function renderDrilldown(dimKey) {
     const totalLeads = filtered.reduce((s, r) => s + (r.在班人次||0), 0);
     const totalConv = filtered.reduce((s, r) => s + (r.转低人次||0), 0);
     const totalCbF = filtered.reduce((s, r) => s + (r.转化在班||0), 0);
-    document.getElementById('tableDrilldown').innerHTML = '<table><tr class="total-row"><td>合计</td><td>在班: ' + fmtInt(totalLeads) + '</td><td>转低: ' + fmtInt(totalConv) + '</td><td>转率: ' + fmtPct(safeDiv(totalConv, totalCbF)) + '</td></tr></table>';
+    document.getElementById('tableDrilldown').innerHTML = '<table><tr class="total-row"><td>合计</td><td>在班: ' + fmtInt(totalLeads) + '</td><td>转低: ' + fmtInt(totalConv) + '</td><td>转率: ' + fmtRate(safeDiv(totalConv, totalCbF)) + '</td></tr></table>';
     const chart = getOrCreateChart('chartDrilldown');
     if (chart) chart.clear();
     return;
@@ -4353,8 +4356,8 @@ function renderDrilldown(dimKey) {
           let html = params[0].axisValue + '<br/>';
           params.forEach(p => {
             if (p.seriesName === '在班人次') html += '在班: ' + fmtInt(p.value) + '<br/>';
-            if (p.seriesName === '转率') html += '转率: ' + fmtPct(p.value) + '<br/>';
-            if (p.seriesName === '转率均线') html += '均线: ' + fmtPct(p.value) + '<br/>';
+            if (p.seriesName === '转率') html += '转率: ' + fmtRate(p.value) + '<br/>';
+            if (p.seriesName === '转率均线') html += '均线: ' + fmtRate(p.value) + '<br/>';
           });
           if (hasNext) html += '<span style="color:#94a3b8;font-size:10px;">点击柱状图下探</span>';
           return html;
@@ -4890,7 +4893,7 @@ function renderGrade(records) {
       const attendConvRate = safeDiv(g.转低人次, g.任一讲出勤人数);
       var prevInfo = calcPrevPeriodDiff(curMaxPeriodGt, '辅导姓名', g.teacher, extraFiltersGt);
       var prevAttendInfo = calcPrevPeriodDiff(curMaxPeriodGt, '辅导姓名', g.teacher, extraFiltersGt);
-      gtHtml += '<tr><td>' + (idx === 0 ? grade : '') + '</td><td style="color:#1e293b;font-weight:400;font-size:13px;">' + (idx + 1) + '</td><td>' + g.teacher + '</td><td>' + fmtInt(g.在班人次) + '</td><td style="' + dataBarBg(g.在班人次, gradeLeads) + '">' + fmtPct(safeDiv(g.在班人次, gradeLeads)) + '</td><td>' + fmtInt(g.转低人次) + '</td><td style="' + rateBg(convRate) + '">' + fmtPct(convRate) + '</td><td>' + fmtPrevDiff(convRate, prevInfo) + '</td><td style="' + rateBg(attendConvRate) + '">' + fmtPct(attendConvRate) + '</td><td>' + fmtPrevDiff(attendConvRate, prevAttendInfo) + '</td></tr>';
+      gtHtml += '<tr><td>' + (idx === 0 ? grade : '') + '</td><td style="color:#1e293b;font-weight:400;font-size:13px;">' + (idx + 1) + '</td><td>' + g.teacher + '</td><td>' + fmtInt(g.在班人次) + '</td><td style="' + dataBarBg(g.在班人次, gradeLeads) + '">' + fmtPct(safeDiv(g.在班人次, gradeLeads)) + '</td><td>' + fmtInt(g.转低人次) + '</td><td style="' + rateBg(convRate) + '">' + fmtRate(convRate) + '</td><td>' + fmtPrevDiff(convRate, prevInfo) + '</td><td style="' + rateBg(attendConvRate) + '">' + fmtPct(attendConvRate) + '</td><td>' + fmtPrevDiff(attendConvRate, prevAttendInfo) + '</td></tr>';
     });
     // 小计行较上期：按年级汇总
     var gradePrevInfo = calcPrevPeriodDiff(curMaxPeriodGt, '年级', grade, extraFiltersGt);
@@ -5147,8 +5150,8 @@ function renderTeacherPeriodTrendContent() {
     capHtml += '<td>' + a.periodCount + '</td>';
     capHtml += '<td>' + fmtInt(a.totalLeads) + '</td>';
     capHtml += '<td>' + fmtInt(a.totalTransfer) + '</td>';
-    capHtml += '<td>' + fmtPct(a.mConv) + '</td>';
-    capHtml += '<td>' + fmtPct(a.mAttendConv) + '</td>';
+    capHtml += '<td>' + fmtRate(a.mConv) + '</td>';
+    capHtml += '<td>' + fmtRate(a.mAttendConv) + '</td>';
     capHtml += '<td>' + (a.cvConv * 100).toFixed(1) + '%</td>';
     capHtml += '<td>' + (a.cvAttendConv * 100).toFixed(1) + '%</td>';
     capHtml += '<td style="font-weight:700;">' + fmtPct(a.ability) + '</td>';
@@ -5178,8 +5181,8 @@ function renderTeacherPeriodTrendContent() {
         // 转化率颜色：>8% 绿色，>5% 蓝色，>3% 黄色，其他 红色
         var convColor = found.转化率 > 0.08 ? '#10b981' : found.转化率 > 0.05 ? '#3b82f6' : found.转化率 > 0.03 ? '#f59e0b' : '#ef4444';
         var aconvColor = found.出勤转化率 > 0.3 ? '#10b981' : found.出勤转化率 > 0.2 ? '#3b82f6' : found.出勤转化率 > 0.1 ? '#f59e0b' : '#ef4444';
-        detailHtml += '<td style="color:' + convColor + ';font-weight:600;">' + fmtPct(found.转化率) + '</td>';
-        detailHtml += '<td style="color:' + aconvColor + ';font-weight:600;">' + fmtPct(found.出勤转化率) + '</td>';
+        detailHtml += '<td style="color:' + convColor + ';font-weight:600;">' + fmtRate(found.转化率) + '</td>';
+        detailHtml += '<td style="color:' + aconvColor + ';font-weight:600;">' + fmtRate(found.出勤转化率) + '</td>';
       } else {
         detailHtml += '<td style="color:#94a3b8;">-</td><td style="color:#94a3b8;">-</td>';
       }
@@ -5845,7 +5848,7 @@ function renderKPIs(records) {
     '<div class="kpi-card"><div class="kpi-label">加微人次</div><div class="kpi-value">' + fmtInt(addWechat) + '</div><div class="kpi-sub">加微率 ' + fmtPct(safeDiv(addWechat, totalStu)) + '</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">加微率（加过）</div><div class="kpi-value">' + fmtPct(readRateOver) + '</div><div class="kpi-sub">阅读口径·含创新思维缺数全局 ' + fmtPct(safeDiv(addWechatOver, totalStu)) + '</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">APP登录人次</div><div class="kpi-value">' + fmtInt(appLogin) + '</div><div class="kpi-sub">登录率 ' + fmtPct(safeDiv(appLogin, totalStu)) + '</div></div>' +
-    '<div class="kpi-card"><div class="kpi-label">转低人次</div><div class="kpi-value">' + fmtInt(totalConvLow) + '</div><div class="kpi-sub">转化率 ' + fmtPct(rateLow) + '</div></div>' +
+    '<div class="kpi-card"><div class="kpi-label">转低人次</div><div class="kpi-value">' + fmtInt(totalConvLow) + '</div><div class="kpi-sub">转化率 ' + fmtRate(rateLow) + '</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">转正人次</div><div class="kpi-value">' + fmtInt(totalConvHigh) + '</div><div class="kpi-sub">数学' + mathConvHigh + ' 阅读' + readConvHigh + ' 英语' + engConvHigh + '</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">端端转化率</div><div class="kpi-value" style="font-size:18px;">' + fmtPct2(rateHigh) + '</div><div class="kpi-sub">数学' + fmtPct2(safeDiv(mathConvHigh, totalConvBase)) + ' 阅读' + fmtPct2(safeDiv(readConvHigh, totalConvBase)) + ' 英语' + fmtPct2(safeDiv(engConvHigh, totalConvBase)) + '</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">低价GMV</div><div class="kpi-value">' + fmtMoney(lowGmv) + '</div><div class="kpi-sub" style="font-size:10px;">' + lowGmvFormula + '</div></div>' +
@@ -6017,6 +6020,7 @@ function cvNormTier(raw) {
 }
 function cvNil(n) { return n === undefined || n === null || isNaN(n); }
 function cvPct(v) { return cvNil(v) ? '—' : (v * 100).toFixed(1) + '%'; }
+function cvRate(v) { return cvNil(v) ? '—' : (v * 100).toFixed(2) + '%'; }
 function cvDelta(cur, prev) {
   if (cvNil(prev) || prev === 0) return null;
   return (cur - prev) / prev;
@@ -6232,7 +6236,7 @@ function renderChannelVolume(records) {
     + '<div class="kpi-card"><div class="kpi-label">活跃渠道数</div><div class="kpi-value">' + fmtInt(activeN) + '</div><div class="kpi-sub">单渠道均值 ' + fmtInt(activeN ? Math.round(curTotal / activeN) : 0) + '</div></div>'
     + '<div class="kpi-card"><div class="kpi-label">进量集中度 CR3</div><div class="kpi-value">' + cvPct(safeDiv(crTop3, curTotal)) + '</div><div class="kpi-sub">TOP3 合计 ' + fmtInt(crTop3) + '</div></div>'
     + '<div class="kpi-card"><div class="kpi-label">有进量城市数</div><div class="kpi-value">' + fmtInt(cityCur.length) + '</div><div class="kpi-sub">上期 ' + fmtInt(cityPrev.length) + '｜TOP5 集中度 ' + cvPct(safeDiv(cityTop5Sum, curTotal)) + '</div></div>'
-    + '<div class="kpi-card"><div class="kpi-label">二线及以上占比</div><div class="kpi-value">' + cvPct(safeDiv(curT2, curTotal)) + '</div><div class="kpi-sub">上期 ' + cvPct(safeDiv(prevT2, prevTierSum)) + '｜转率 ' + cvPct(overallRate) + '</div></div>';
+    + '<div class="kpi-card"><div class="kpi-label">二线及以上占比</div><div class="kpi-value">' + cvPct(safeDiv(curT2, curTotal)) + '</div><div class="kpi-sub">上期 ' + cvPct(safeDiv(prevT2, prevTierSum)) + '｜转率 ' + cvRate(overallRate) + '</div></div>';
   if (_el('kpiRowChannelVol')) _el('kpiRowChannelVol').innerHTML = kpiHtml;
 
   var sampleWarn = curTotal < 200 ? '　⚠️ 本期样本较小（进量 ' + fmtInt(curTotal) + '），比率类结论仅供参考' : '';
@@ -6302,7 +6306,7 @@ function renderChannelVolume(records) {
         + '<td class="cv-num" style="color:' + dColor + ';font-weight:700;">' + (d === null ? '—' : (d >= 0 ? '+' : '') + cvPct(d)) + '</td>'
         + '<td class="cv-num">' + (t ? fmtInt(t) : '—') + '</td>'
         + '<td class="cv-num">' + (t ? cvPct(safeDiv(v, t)) : '—') + '</td>'
-        + '<td class="cv-num">' + cvPct(safeDiv(chConvCur(a), v)) + '</td>'
+        + '<td class="cv-num">' + cvRate(safeDiv(chConvCur(a), v)) + '</td>'
         + '</tr>';
     }).join('');
     var sumColor = (momTotal === null ? '#94a3b8' : (momTotal >= 0 ? '#dc2626' : '#16a34a'));
@@ -6311,7 +6315,7 @@ function renderChannelVolume(records) {
       + '<td class="cv-num" style="color:' + sumColor + ';">' + (isLatest ? '<span style="color:#94a3b8;font-weight:400;">见近7天</span>' : (momTotal === null ? '—' : (momTotal >= 0 ? '+' : '') + cvPct(momTotal))) + '</td>'
       + '<td class="cv-num">' + (sum.tgt ? fmtInt(sum.tgt) : '—') + '</td>'
       + '<td class="cv-num">' + (sum.tgt ? cvPct(safeDiv(sum.在班, sum.tgt)) : '—') + '</td>'
-      + '<td class="cv-num">' + cvPct(safeDiv(sum.转低, sum.在班)) + '</td></tr>';
+      + '<td class="cv-num">' + cvRate(safeDiv(sum.转低, sum.在班)) + '</td></tr>';
     el.innerHTML = cvTableStyle('tableCvRank')
       + '<table><thead><tr><th>渠道</th><th>渠道类型</th><th>BD</th><th>进量</th><th>占比</th><th>上期进量' + (isLatest ? '<br><span style="font-weight:400;font-size:10.5px;opacity:.85;">(整期，仅量级参考)</span>' : '') + '</th><th>' + cmpLabel + '</th><th>目标</th><th>完标率</th><th>转率</th></tr></thead>'
       + '<tbody>' + body + sumRow + '</tbody></table>'
@@ -6433,11 +6437,11 @@ function renderChannelVolume(records) {
         + '<td class="cv-num">' + cvPct(safeDiv(x.cur, curTotal)) + '</td>'
         + '<td class="cv-num">' + (prev ? (x.prev ? fmtInt(x.prev) : '—') : '—') + '</td>'
         + '<td class="cv-num" style="color:' + (d === null ? '#94a3b8' : (d >= 0 ? '#dc2626' : '#16a34a')) + ';">' + (d === null ? (prev && x.cur > 0 ? '新进' : '—') : (d >= 0 ? '+' : '') + cvPct(d)) + '</td>'
-        + '<td class="cv-num">' + cvPct(safeDiv(x.conv, x.cur)) + '</td></tr>';
+        + '<td class="cv-num">' + cvRate(safeDiv(x.conv, x.cur)) + '</td></tr>';
     }).join('');
     var sumRow = '<tr class="cv-sum"><th class="cv-rowh">合计（' + cityCur.length + ' 城）</th><td>—</td><td class="cv-num">' + fmtInt(curTotal) + '</td><td class="cv-num">100.0%</td>'
       + '<td class="cv-num">' + (prev ? fmtInt(prevCityTotal) : '—') + '</td><td class="cv-num">—</td>'
-      + '<td class="cv-num">' + cvPct(overallRate) + '</td></tr>';
+      + '<td class="cv-num">' + cvRate(overallRate) + '</td></tr>';
     var box = '<div class="cv-citystat">'
       + '<span>有进量城市：<b>' + cityCur.length + '</b>（上期 ' + cityPrev.length + '）</span>'
       + '<span style="color:#dc2626;">新增城市：<b>' + cityNew.length + '</b>' + (cityNew.length ? '（' + cvEsc(cityNew.slice(0, 6).join('、')) + (cityNew.length > 6 ? ' 等' : '') + '）' : '') + '</span>'
@@ -6578,7 +6582,7 @@ function renderChannelVolume(records) {
     el.innerHTML = cvTableStyle('tableCvRate')
       + '<div class="cv-sub">各城市线转率（本期，转率 = 转低人次 / 在班人次）</div>'
       + '<table><thead><tr><th>城市线</th><th>进量</th><th>转低人次</th><th>转率</th><th>进量占比</th></tr></thead><tbody>' + body + sumRow + '</tbody></table>'
-      + '<div class="cv-sub" style="margin-top:16px;">进量 × 转率四象限（阈值：均量 ' + fmtInt(Math.round(avgV)) + '｜整体转率 ' + cvPct(overallRate) + '）</div>'
+      + '<div class="cv-sub" style="margin-top:16px;">进量 × 转率四象限（阈值：均量 ' + fmtInt(Math.round(avgV)) + '｜整体转率 ' + cvRate(overallRate) + '）</div>'
       + '<div class="cv-quadbox">' + qHtml + '</div>'
       + '<div class="cv-note">渠道进量与其转率的皮尔逊相关系数 r = ' + (corr === null ? '—' : corr.toFixed(2)) + '（n=' + rateList.length + ' 个渠道）'
       + (corr === null ? '' : (Math.abs(corr) < 0.2 ? '，相关性弱：进量规模与转率基本独立' : (corr > 0 ? '，正相关：量大的渠道转率也偏高' : '，负相关：量大的渠道转率偏低，需关注承接质量')))
@@ -6611,8 +6615,8 @@ function renderChannelVolume(records) {
     }
     var mismatch = rateList.slice(0, 5).filter(function (x) { return x.rate < overallRate; });
     if (!(curConv > 0)) items.push('量率现状：本期尚无可统计的转低记录（转率 0.0%），量率分析暂不可用；待转化数据回填后再看。');
-    else if (mismatch.length) items.push('量率错配：进量 TOP5 中 ' + mismatch.map(function (x) { return cvEsc(x.ch) + '（进量 ' + fmtInt(x.v) + '，转率 ' + cvPct(x.rate) + '）'; }).join('、') + ' 低于本期整体转率 ' + cvPct(overallRate) + '，属「量大率低」，建议优先排查承接与转化动作。');
-    else if (rateList.length) items.push('量率表现：进量 TOP5 渠道转率均不低于本期整体（' + cvPct(overallRate) + '），主力渠道量率匹配良好。');
+    else if (mismatch.length) items.push('量率错配：进量 TOP5 中 ' + mismatch.map(function (x) { return cvEsc(x.ch) + '（进量 ' + fmtInt(x.v) + '，转率 ' + cvPct(x.rate) + '）'; }).join('、') + ' 低于本期整体转率 ' + cvRate(overallRate) + '，属「量大率低」，建议优先排查承接与转化动作。');
+    else if (rateList.length) items.push('量率表现：进量 TOP5 渠道转率均不低于本期整体（' + cvRate(overallRate) + '），主力渠道量率匹配良好。');
     if (weeks.length >= 2) {
       var wLast = weeks[weeks.length - 1], wPrev = weeks[weeks.length - 2];
       var wd = cvDelta(wLast.在班, wPrev.在班);
@@ -7405,8 +7409,8 @@ function renderBdMonthly(records, monthOverride, convPeriods, monthRecords, mont
   var progressTitle = MONTHLY_TARGET > 0 ? (monthLabel + metricLabel + '进度') : (monthLabel + '无目标月份');
   var convRate = safeDiv(totalActual, bdList.reduce((s,b)=>s+b.转化在班,0) + bdOther.reduce((s,b)=>s+b.转化在班,0));
   var metaLowConv = useLowConv
-    ? ('本月转低 <strong>' + fmtInt(totalActual) + '</strong> 人次 · 本月进量 <strong>' + fmtInt(totalInput) + '</strong> 人次 · 转化率 <strong>' + fmtPct(convRate) + '</strong>')
-    : ('转低 <strong>' + fmtInt(totalActual) + '</strong> 人次 · 转化率 <strong>' + fmtPct(convRate) + '</strong>');
+    ? ('本月转低 <strong>' + fmtInt(totalActual) + '</strong> 人次 · 本月进量 <strong>' + fmtInt(totalInput) + '</strong> 人次 · 转化率 <strong>' + fmtRate(convRate) + '</strong>')
+    : ('转低 <strong>' + fmtInt(totalActual) + '</strong> 人次 · 转化率 <strong>' + fmtRate(convRate) + '</strong>');
 
   document.getElementById('bdOverall').innerHTML =
     '<div class="progress-header">' +
@@ -8344,7 +8348,7 @@ function renderCity(records) {
       xAxis: { type: 'category', data: ['二线及以上','二线以下'], axisLabel: { fontSize: 11, color: '#475569' } },
       yAxis: { type: 'value', name: '转化率', nameTextStyle: { fontSize: 10 }, axisLabel: { formatter: function(v) { return (v*100).toFixed(0)+'%'; }, fontSize: 10 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, max: 1 },
       series: [
-        { name: '转化率', type: 'bar', data: [safeDiv(t2pTr, cbSum(ch, ['一线','新一线','二线'])), safeDiv(t2bTr, cbSum(ch, ['三线','四线','五线','其他']))], itemStyle: { color: '#f59e0b' }, barMaxWidth: 60, label: { show: true, position: 'top', formatter: function(p) { return fmtPct(p.value); }, fontSize: 11, fontWeight: 600 } }
+        { name: '转化率', type: 'bar', data: [safeDiv(t2pTr, cbSum(ch, ['一线','新一线','二线'])), safeDiv(t2bTr, cbSum(ch, ['三线','四线','五线','其他']))], itemStyle: { color: '#f59e0b' }, barMaxWidth: 60, label: { show: true, position: 'top', formatter: function(p) { return fmtRate(p.value); }, fontSize: 11, fontWeight: 600 } }
       ]
     });
   });
@@ -8364,7 +8368,7 @@ function renderCity(records) {
       yAxis: { type: 'category', data: cityArr.map(c => c.city).reverse(), axisLabel: { fontSize: 11, color: '#334155' } },
       series: [
         { name: '在班人次', type: 'bar', xAxisIndex: 0, yAxisIndex: 0, data: cityArr.map(c => c.在班人次).reverse(), itemStyle: { color: '#4f6ef7' }, barMaxWidth: 30, label: { show: true, position: 'right', formatter: p => fmtInt(p.value), fontSize: 11, color: '#334155' } },
-        { name: '转化率', type: 'line', xAxisIndex: 1, yAxisIndex: 0, data: cityArr.map(c => safeDiv(c.转低人次, c.转化在班)).reverse(), itemStyle: { color: '#f59e0b' }, lineStyle: { width: 2 }, symbol: 'circle', symbolSize: 6, label: { show: true, position: 'top', formatter: p => fmtPct(p.value), fontSize: 10, color: '#f59e0b' } }
+        { name: '转化率', type: 'line', xAxisIndex: 1, yAxisIndex: 0, data: cityArr.map(c => safeDiv(c.转低人次, c.转化在班)).reverse(), itemStyle: { color: '#f59e0b' }, lineStyle: { width: 2 }, symbol: 'circle', symbolSize: 6, label: { show: true, position: 'top', formatter: p => fmtRate(p.value), fontSize: 10, color: '#f59e0b' } }
       ]
     });
   }
@@ -8411,7 +8415,7 @@ function renderCity(records) {
     xAxis: { type: 'category', data: ['30城','非30城'], axisLabel: { fontSize: 12, color: '#475569', fontWeight: 600 } },
     yAxis: { type: 'value', name: '转化率', nameTextStyle: { fontSize: 10 }, axisLabel: { formatter: function(v) { return (v*100).toFixed(0)+'%'; }, fontSize: 10 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, max: 1 },
     series: [
-      { name: '转化率', type: 'bar', data: [global30Conv, globalNon30Conv], itemStyle: { color: '#10b981' }, barMaxWidth: 80, label: { show: true, position: 'top', formatter: function(p) { return fmtPct(p.value); }, fontSize: 13, fontWeight: 700 } }
+      { name: '转化率', type: 'bar', data: [global30Conv, globalNon30Conv], itemStyle: { color: '#10b981' }, barMaxWidth: 80, label: { show: true, position: 'top', formatter: function(p) { return fmtRate(p.value); }, fontSize: 13, fontWeight: 700 } }
     ]
   });
 
@@ -8495,7 +8499,7 @@ function renderCity(records) {
     xAxis: { type: 'category', data: zoneNames, axisLabel: { fontSize: 11, color: '#475569', fontWeight: 600 } },
     yAxis: { type: 'value', name: '转化率', nameTextStyle: { fontSize: 10 }, axisLabel: { formatter: function(v) { return (v*100).toFixed(0)+'%'; }, fontSize: 10 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, max: 1 },
     series: [
-      { name: '转化率', type: 'bar', data: zoneConvArr, itemStyle: { color: function(params) { return params.dataIndex < 3 ? '#10b981' : '#94a3b8'; } }, barMaxWidth: 50, label: { show: true, position: 'top', formatter: function(p) { return fmtPct(p.value); }, fontSize: 11, fontWeight: 600 } }
+      { name: '转化率', type: 'bar', data: zoneConvArr, itemStyle: { color: function(params) { return params.dataIndex < 3 ? '#10b981' : '#94a3b8'; } }, barMaxWidth: 50, label: { show: true, position: 'top', formatter: function(p) { return fmtRate(p.value); }, fontSize: 11, fontWeight: 600 } }
     ]
   });
 
@@ -8605,7 +8609,7 @@ function renderCity(records) {
       xAxis: { type: 'category', data: ['30城','非30城'], axisLabel: { fontSize: 11, color: '#475569' } },
       yAxis: { type: 'value', name: '转化率', nameTextStyle: { fontSize: 10 }, axisLabel: { formatter: function(v) { return (v*100).toFixed(0)+'%'; }, fontSize: 10 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, max: 1 },
       series: [
-        { name: '转化率', type: 'bar', data: [safeDiv(c30Tr, chCity30Cb[ch] || 0), safeDiv(nc30Tr, chNon30Cb[ch] || 0)], itemStyle: { color: '#10b981' }, barMaxWidth: 60, label: { show: true, position: 'top', formatter: function(p) { return fmtPct(p.value); }, fontSize: 11, fontWeight: 600 } }
+        { name: '转化率', type: 'bar', data: [safeDiv(c30Tr, chCity30Cb[ch] || 0), safeDiv(nc30Tr, chNon30Cb[ch] || 0)], itemStyle: { color: '#10b981' }, barMaxWidth: 60, label: { show: true, position: 'top', formatter: function(p) { return fmtRate(p.value); }, fontSize: 11, fontWeight: 600 } }
       ]
     });
   });
@@ -9345,7 +9349,7 @@ function renderReadingCompareTable(records) {
   }
 
   function cellsHtml(r) {
-    return '<td>' + r.category + '</td><td>' + fmtInt(r.在班) + '</td><td>' + fmtPct(r.加微率) + '</td><td>' + fmtPct(r.加微率加过) + '</td><td>' + fmtPct(r.APP登录率) + '</td><td>' + fmtPct(r.首讲出勤率) + '</td><td>' + fmtPct(r.任一讲出勤率) + '</td><td>' + fmtInt(r.转化人次) + '</td><td>' + fmtPct(r.转化率) + '</td><td>' + fmtPct(r.出勤转化率) + '</td>';
+    return '<td>' + r.category + '</td><td>' + fmtInt(r.在班) + '</td><td>' + fmtPct(r.加微率) + '</td><td>' + fmtPct(r.加微率加过) + '</td><td>' + fmtPct(r.APP登录率) + '</td><td>' + fmtPct(r.首讲出勤率) + '</td><td>' + fmtPct(r.任一讲出勤率) + '</td><td>' + fmtInt(r.转化人次) + '</td><td>' + fmtRate(r.转化率) + '</td><td>' + fmtRate(r.出勤转化率) + '</td>';
   }
 
   var headers = ['分类','在班人次','加微率','加微率（加过）','APP登录率','首讲出勤率','任一讲出勤率','转化人次','转化率','出勤转化率'];
@@ -9575,7 +9579,7 @@ function renderFullFunnel(records) {
         html += '<td>' + fmtInt(row[col.key]) + '</td>';
         if (col.showPct) html += '<td>' + fmtPct(safeDiv(row[col.key], totalLeads)) + '</td>';
       } else {
-        html += '<td>' + fmtPct(row[col.key]) + '</td>';
+        html += '<td>' + fmtRateBy(col.key, row[col.key]) + '</td>';
       }
       if (col.key === '转化率') html += '<td>' + rank + '</td>';
     });
@@ -9637,7 +9641,7 @@ function renderFullFunnel(records) {
       html += '<td>' + fmtInt(totalRow[col.key]) + '</td>';
       if (col.showPct) html += '<td>100%</td>';
     } else {
-      html += '<td>' + fmtPct(totalRow[col.key]) + '</td>';
+      html += '<td>' + fmtRateBy(col.key, totalRow[col.key]) + '</td>';
     }
     if (col.key === '转化率') html += '<td>-</td>';
   });
@@ -9815,7 +9819,7 @@ merged.一讲出勤人数 += m.一讲出勤人数;
           html += '<td>' + fmtInt(row[col.key]) + '</td>';
           if (col.showPct) html += '<td>' + fmtPct(safeDiv(row[col.key], gTotalLeads)) + '</td>';
         } else {
-          html += '<td>' + fmtPct(row[col.key]) + '</td>';
+          html += '<td>' + fmtRateBy(col.key, row[col.key]) + '</td>';
         }
         if (col.key === '转化率') html += '<td>' + gRankMap[row.key] + '</td>';
       });
@@ -9840,11 +9844,11 @@ merged.一讲出勤人数 += m.一讲出勤人数;
           teachers.reduce(function(s, r) { return s + r.转低人次; }, 0),
           teachers.reduce(function(s, r) { return s + r.任一讲出勤人数; }, 0)
         );
-        html += '<td>' + fmtPct(v) + '</td>';
+        html += '<td>' + fmtRate(v) + '</td>';
       } else {
         var nf = col.numField;
         var numTotal = teachers.reduce(function(s, r) { return s + (r[nf] || 0); }, 0);
-        html += '<td>' + fmtPct(safeDiv(numTotal, col.key === '转化率' ? teachers.reduce(function(s, r) { return s + (r.转化在班 || 0); }, 0) : gTotalLeads)) + '</td>';
+        html += '<td>' + fmtRateBy(col.key, safeDiv(numTotal, col.key === '转化率' ? teachers.reduce(function(s, r) { return s + (r.转化在班 || 0); }, 0) : gTotalLeads)) + '</td>';
       }
       if (col.key === '转化率') html += '<td>-</td>';
     });
