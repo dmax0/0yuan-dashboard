@@ -1274,7 +1274,7 @@ html.ui-capture .ui-loading, html.ui-capture .ui-loadbar { display: none !import
   </div>
   <div class="tab-content" id="tabBd" data-page-node-id="eL7tpvqqsLaTPkq6XP8jvc">
     <div style="background:var(--primary-light);padding:10px 14px;border-radius:var(--radius-sm);font-size:12px;color:var(--text-secondary);margin-bottom:14px;">
-      本 Tab 口径（2026-11-16 更新）：进量单量 = <b>B 表渠道进量时间（ord_month）当月有效单量</b>，占比与城市线结构同源 B 表（故无 30城列）；加微 / APP登录率按 A 表所选月份购课自然月计算（分子分母同源）；仅转低相关指标（转低人次 / 转化率 / 出勤转率）按<b>转化窗口期次</b>统计（11 月 = 秋8期 + 冬1期全部，含 10 月底购课部分）。「逐月」两张表展示 B 表有数据的全部月份。
+      本 Tab 口径（2026-12-10 更新）：进量单量 = <b>B 表渠道进量时间（ord_month）当月有效单量</b>，占比与城市线结构同源 B 表（故无 30城列）；加微 / APP登录率按 A 表所选月份购课自然月计算（分子分母同源）；仅转低相关指标（转低人次 / 转化率 / 出勤转率）按<b>转化窗口期次</b>统计（12 月 = 冬4期 + 冬5期 + 冬6期全部），并<b>已剔除「进校内部」渠道</b>（内部测试/自购不计入业绩）。「逐月」两张表展示 B 表有数据的全部月份。
     </div>
     <!-- 整体月度完成情况 -->
     <div class="section-title" data-page-node-id="fWmNBtJOvKRcLqGgMZP9tc">月度整体完成情况</div>
@@ -6782,6 +6782,9 @@ function getMonthlyMetric(month) {
 // 仅对考核口径为 '转低' 的月份生效；'在班' 口径月份仍按购课月归集。
 var PERIOD_RANGES = null;   // 由 calcTimeProgress() 填入（全量期次日历）
 
+// 2026-12-10 Tal 定：月度转低口径剔除「进校内部」渠道（内部测试/自购，不计入商务业绩）
+function isInternalChannel(ch) { return String(ch == null ? '' : ch).indexOf('内部') !== -1; }
+
 function convPeriodsForMonth(month) {
   var out = [];
   if (!month || !PERIOD_RANGES || !/^\d{4}-\d{2}$/.test(month)) return out;
@@ -6838,7 +6841,7 @@ function bdMonthlyData(records) {
   }
   var ps = convPeriodsForMonth(month);
   if (!ps.length) return { records: records, monthRecords: records, monthBase: base, setlMonth: _setlMonth, setlAll: _setlAll, month: month };
-  var conv = base.filter(function (r) { return ps.indexOf(r['期次']) !== -1; });
+  var conv = base.filter(function (r) { return ps.indexOf(r['期次']) !== -1 && !isInternalChannel(r['渠道']); });
   if (!conv.length) return { records: records, monthRecords: records, monthBase: base, setlMonth: _setlMonth, setlAll: _setlAll, month: month };
   return { records: conv, monthRecords: records, monthBase: base, setlMonth: _setlMonth, setlAll: _setlAll, month: month, periods: ps };
 }
@@ -7535,6 +7538,7 @@ function renderBdMonthly(records, monthOverride, convPeriods, monthRecords, mont
     var agg = { 转低人次: 0, 转化在班: 0, 转正人次: 0, 任一讲出勤: 0 };
     baseRecords.forEach(function(r) {
       if (ps.indexOf(r['期次']) === -1) return;
+      if (isInternalChannel(r['渠道'])) return;
       agg.转低人次 += r.转低人次 || 0;
       agg.转化在班 += r.转化在班 || 0;
       agg.转正人次 += r.转正人次 || 0;
