@@ -1815,14 +1815,14 @@ const CHANNEL_TYPE = {
 //   依据：《【进校0元】量级&产能&信息汇总表》28 期次明细行（2026-10-18 读取）
 const CHANNEL_TYPE_PERIOD_OVERRIDE = {
   // 2026-10-22 依在线文档明细行「类型」列，按期次生效（脚本自动）
-  '书妈妈': { fromPeriod: '秋7期', type: '进校社群' },
+  '书妈妈': [{ fromPeriod: '秋7期', type: '进校社群' }, { fromPeriod: '秋8期', type: '活动进校' }],
   // 2026-10-24 依在线文档明细行「类型」列，按期次生效（脚本自动）
   '季翀网络': { fromPeriod: '秋7期', type: '活动进校' },
   '探究中心': { fromPeriod: '秋7期', type: '活动进校' },
   // 2026-11-03 依在线文档明细行「类型」列，按期次生效（脚本自动）
   '千盛': { fromPeriod: '冬1期', type: '进校社群' },
   // 2026-11-04 依在线文档明细行「类型」列，按期次生效（脚本自动）
-  '九州云享': { fromPeriod: '冬1期', type: '活动进校' },
+  '九州云享': [{ fromPeriod: '冬1期', type: '活动进校' }, { fromPeriod: '冬6期', type: '测评进校' }],   // 2026-12-10 Tal 定：进校方式类型新增「测评进校」，冬6期起生效，冬1~5 保留活动进校
   '望彩': { fromPeriod: '冬1期', type: '活动进校' },
   '砚墨教育': { fromPeriod: '冬1期', type: '活动进校' },
   '育见锦途': { fromPeriod: '冬1期', type: '活动进校' },
@@ -1851,9 +1851,17 @@ function getChannelType(channel, period) {
   var ov = chanOvrOf(channel);
   // ⚠️ 铁律 2 同款防御：indexOf 返回 -1（期次不在 PERIOD_ORDER）时不得当作「最前」参与比较，
   //    否则未知期次会被误判为「已达到 fromPeriod」而错误套用覆盖类型。两侧下标都需有效。
-  var pi = PERIOD_ORDER.indexOf(period), fi = ov ? PERIOD_ORDER.indexOf(ov.fromPeriod) : -1;
-  if (ov && pi !== -1 && fi !== -1 && pi >= fi) {
-    return ov.type;
+  // 覆盖值可为单段 {fromPeriod,type} 或 多段 [{fromPeriod,type},...]（2026-12-10 起支持多段，
+  //   例：九州云享 冬1~冬5=活动进校 / 冬6期起=测评进校）。多段时取「已到期且 fromPeriod 最晚」的那一段。
+  var pi = PERIOD_ORDER.indexOf(period);
+  if (ov && pi !== -1) {
+    var segs = (Object.prototype.toString.call(ov) === '[object Array]') ? ov : [ov];
+    var best = null, bi = -1;
+    for (var si = 0; si < segs.length; si++) {
+      var fi = PERIOD_ORDER.indexOf(segs[si].fromPeriod);
+      if (fi !== -1 && pi >= fi && fi > bi) { bi = fi; best = segs[si]; }
+    }
+    if (best) return best.type;
   }
   var t = chanTypeOf(channel);
   return t === undefined ? '其他' : t;
@@ -1887,7 +1895,7 @@ function deriveVirtualFields() {
     });
   }
   // 生成筛选选项列表（按固定顺序）
-  var typeOrder = ['活动进校', '捐赠进校', '单校直推', '进校APP', '进校社群', '进校渠道', '其他'];
+  var typeOrder = ['活动进校', '捐赠进校', '测评进校', '单校直推', '进校APP', '进校社群', '进校渠道', '其他'];
   DATA.filters['渠道类型'] = typeOrder.filter(function(t) { return typeSet.has(t); });
   var bdOrder = ['徐冲', '杨文丽', '陈天钰', '刘家欢', '储志来', '王雨', '进校活动', '杨国威', '其他'];
   DATA.filters['商务BD'] = bdOrder.filter(function(b) { return bdSet.has(b); });
@@ -9434,7 +9442,7 @@ function renderFullFunnel(records) {
   var dimMap = {
     subject: { key: '学科', label: '学科', order: ['创新思维','阅读','英语'] },
     channel: { key: '渠道', label: '渠道', order: null },
-    channelType: { key: '渠道类型', label: '渠道类型', order: ['活动进校','捐赠进校','进校社群','单校直推','进校APP','进校渠道','其他'] },
+    channelType: { key: '渠道类型', label: '渠道类型', order: ['活动进校','捐赠进校','测评进校','进校社群','单校直推','进校APP','进校渠道','其他'] },
     hotspot: { key: '热点名称', label: '热点', order: null },
     cityline: { key: '城市等级', label: '城市线', order: ['一线城市','新一线城市','二线城市','三线城市','四线城市','五线城市','六线及以下','未知','其他'] },
     city: { key: '城市', label: '城市', order: null },
