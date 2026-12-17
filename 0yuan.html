@@ -1626,7 +1626,7 @@ const BD_MAP = {
   '致经典': '进校活动', '进校平台': '进校活动', '进校内部': '进校活动', '进校活动': '进校活动',
   '准效营销': '储志来', '梦优': '储志来',
   // 2026-10-09 新增商务 陈天钰（渠道名取自在线文档《中台进校渠道信息维护》：卓企 22643 / 玺云 22644）
-  '潍坊卓企': '陈天钰', '卓企': '陈天钰', '玺云': '陈天钰',
+  '潍坊卓企': '陈天钰', '卓企': '陈天钰', '玺云': '陈天钰', '玺云1': '陈天钰',  // 2026-12-17 Tal 定：玺云1 归陈天钰；其他未归属渠道计入整体业务
   '南昌向上君教育科技有限公司': '杨国威',
   // 2026-10-14 依在线文档《中台进校渠道信息维护》补归属（脚本自动）
   '初阳': '刘家欢',
@@ -9494,14 +9494,19 @@ function renderFullFunnel(records) {
     return;
   }
 
-  function _ffBuild(records) {
+  function _ffBuild(records, override) {
+  override = override || {};
+  var _groupKey = override.groupKey || groupKey;
+  var _label = override.label || dm.label;
+  var _order = override.order === undefined ? dm.order : override.order;
+  var _showTypeCol = override.showTypeCol === undefined ? (currentFunnelDim === 'channel') : override.showTypeCol;
   if (!records || records.length === 0) return { html: '<div style="padding:12px;color:var(--text-secondary);font-size:13px;">暂无数据</div>', list: [] };
   // Aggregate by groupKey
   var map = {};
   records.forEach(function(r) {
-    var k = groupKey === '_部门' ? ffDeptOf(r)
-      : (groupKey === '_chgrade' ? ((r['渠道'] || '未知') + ' × ' + (r['年级'] || '未知'))
-      : (r[groupKey] || (groupKey === '学科组名称' ? '学部组' : '未知')));
+    var k = _groupKey === '_部门' ? ffDeptOf(r)
+      : (_groupKey === '_chgrade' ? ((r['渠道'] || '未知') + ' × ' + (r['年级'] || '未知'))
+      : (r[_groupKey] || (_groupKey === '学科组名称' ? '学部组' : '未知')));
     if (!map[k]) {
       map[k] = {
         key: k, 在班人次: 0, 加微人次: 0, 加过微人次: 0, app登录人次: 0, 摸底测覆盖人次: 0,
@@ -9608,7 +9613,7 @@ function renderFullFunnel(records) {
   }
 
   // Sort
-  if (currentFunnelDim === 'chgrade') {
+  if (_groupKey === '_chgrade') {
     // 2026-11-18 Tal：渠道×年级 按 渠道总量降序 → 渠道内按年级顺序，同一渠道的年级行保持相邻
     var _chTot = {};
     list.forEach(function(m) { var _c = m.key.split(' × ')[0]; _chTot[_c] = (_chTot[_c] || 0) + m.在班人次; });
@@ -9618,18 +9623,18 @@ function renderFullFunnel(records) {
       var _ca = a.key.split(' × ')[0], _cb = b.key.split(' × ')[0];
       return (_chTot[_cb] - _chTot[_ca]) || (_gi(a.key) - _gi(b.key));
     });
-  } else if (dm.order) {
+  } else if (_order) {
     // ⚠️ 不在 order 列表中的取值必须排到最后（indexOf 返回 -1 会算成最前，
     // 曾导致新期次（秋4期/秋5期）插到「春6期」前面）。
-    var _oi = function(k) { var i = dm.order.indexOf(k); return i === -1 ? 1e9 : i; };
+    var _oi = function(k) { var i = _order.indexOf(k); return i === -1 ? 1e9 : i; };
     list.sort(function(a, b) { return _oi(a.key) - _oi(b.key) || (b.在班人次 - a.在班人次); });
   } else {
     list.sort(function(a, b) { return b.在班人次 - a.在班人次; });
   }
 
   // Build table
-  var showTypeCol = (currentFunnelDim === 'channel');
-  var html = '<table><thead><tr><th>' + dm.label + '</th>';
+  var showTypeCol = _showTypeCol;
+  var html = '<table><thead><tr><th>' + _label + '</th>';
   if (showTypeCol) html += '<th>渠道类型</th>';
   COLS.forEach(function(col) {
     html += '<th>' + col.label + '</th>';
@@ -9748,6 +9753,15 @@ function renderFullFunnel(records) {
     html = _t('全部 · 分渠道') + html
       + _t('学部组 · 分渠道') + _ffBuild(_depRecs).html
       + _t('商务组（国锋组+春晶组）· 分渠道') + _ffBuild(_bizRecs).html;
+  }
+  if (currentFunnelDim === 'groupLeader') {
+    var _gt = function(t) { return '<div class="section-title" style="margin-top:18px;font-size:14px;">' + t + '</div>'; };
+    html = _gt('分组长 · 汇总') + html;
+    ['史春晶','崔国锋','学部组'].forEach(function(g) {
+      var recs = records.filter(function(r) { return (r['学科组名称'] || '学部组') === g; });
+      var title = (g === '学部组' ? g : g + '组') + ' · 分渠道转化分析';
+      html += _gt(title) + _ffBuild(recs, { groupKey: '渠道', label: '渠道', order: null, showTypeCol: true }).html;
+    });
   }
 
   document.getElementById('tableFullFunnel').innerHTML = html;
