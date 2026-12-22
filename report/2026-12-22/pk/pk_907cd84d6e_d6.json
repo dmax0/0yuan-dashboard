@@ -1,0 +1,704 @@
+{
+  "period": "冬7期",
+  "day": 6,
+  "phase": "课前",
+  "stage": "课前 D6",
+  "date": "2026-12-22",
+  "source_date": "2026-12-22",
+  "cutoff": "2026-12-21",
+  "preview": false,
+  "title": "📊 商务组 PK 299组 · 课前",
+  "metrics": [
+    "加微率",
+    "删除率",
+    "App登录率",
+    "摸底测覆盖率",
+    "激活率",
+    "破冰率",
+    "深沟率"
+  ],
+  "totals": {
+    "加微率": {
+      "business": 80.17267648552564,
+      "peer": 80.33333333333333,
+      "gap": -0.16065684780768663
+    },
+    "删除率": {
+      "business": 10.5332656170645,
+      "peer": 16.466666666666665,
+      "gap": -5.933401049602166
+    },
+    "App登录率": {
+      "business": 20.192991366175725,
+      "peer": 24.666666666666668,
+      "gap": -4.473675300490942
+    },
+    "摸底测覆盖率": {
+      "business": 12.6663280853225,
+      "peer": 15.766666666666667,
+      "gap": -3.100338581344168
+    },
+    "激活率": {
+      "business": 49.761300152361606,
+      "peer": 52.3,
+      "gap": -2.538699847638391
+    },
+    "破冰率": {
+      "business": 13.204672422549518,
+      "peer": 20.933333333333334,
+      "gap": -7.728660910783816
+    },
+    "深沟率": {
+      "business": 4.022346368715084,
+      "peer": 7.233333333333333,
+      "gap": -3.2109869646182494
+    }
+  },
+  "grades": {
+    "1年级": {
+      "加微率": {
+        "business": 81.28453038674033,
+        "peer": 73.5,
+        "gap": 7.784530386740329
+      },
+      "删除率": {
+        "business": 11.912983425414364,
+        "peer": 18.833333333333332,
+        "gap": -6.920349907918968
+      },
+      "App登录率": {
+        "business": 19.406077348066297,
+        "peer": 21.0,
+        "gap": -1.5939226519337026
+      },
+      "摸底测覆盖率": {
+        "business": 12.569060773480663,
+        "peer": 14.666666666666666,
+        "gap": -2.097605893186003
+      },
+      "激活率": {
+        "business": 51.24309392265194,
+        "peer": 49.833333333333336,
+        "gap": 1.4097605893186014
+      },
+      "破冰率": {
+        "business": 14.675414364640885,
+        "peer": 24.333333333333332,
+        "gap": -9.657918968692448
+      },
+      "深沟率": {
+        "business": 4.7997237569060776,
+        "peer": 9.666666666666666,
+        "gap": -4.8669429097605885
+      }
+    },
+    "2年级": {
+      "加微率": {
+        "business": 79.82969664715274,
+        "peer": 81.16666666666667,
+        "gap": -1.3369700195139274
+      },
+      "删除率": {
+        "business": 8.994145822245876,
+        "peer": 17.166666666666668,
+        "gap": -8.172520844420792
+      },
+      "App登录率": {
+        "business": 20.596061734965406,
+        "peer": 24.333333333333332,
+        "gap": -3.7372715983679257
+      },
+      "摸底测覆盖率": {
+        "business": 14.688664183076105,
+        "peer": 18.0,
+        "gap": -3.3113358169238953
+      },
+      "激活率": {
+        "business": 50.82490686535391,
+        "peer": 45.833333333333336,
+        "gap": 4.991573532020574
+      },
+      "破冰率": {
+        "business": 12.932410856838745,
+        "peer": 17.333333333333332,
+        "gap": -4.400922476494587
+      },
+      "深沟率": {
+        "business": 4.25758382118148,
+        "peer": 5.666666666666667,
+        "gap": -1.4090828454851874
+      }
+    },
+    "3年级": {
+      "加微率": {
+        "business": 80.57901085645356,
+        "peer": 82.83333333333333,
+        "gap": -2.2543224768797643
+      },
+      "删除率": {
+        "business": 13.088057901085646,
+        "peer": 19.166666666666668,
+        "gap": -6.078608765581022
+      },
+      "App登录率": {
+        "business": 24.728588661037396,
+        "peer": 27.166666666666668,
+        "gap": -2.438078005629272
+      },
+      "摸底测覆盖率": {
+        "business": 16.28468033775633,
+        "peer": 17.833333333333332,
+        "gap": -1.548652995577001
+      },
+      "激活率": {
+        "business": 52.352231604342585,
+        "peer": 52.333333333333336,
+        "gap": 0.0188982710092489
+      },
+      "破冰率": {
+        "business": 13.751507840772014,
+        "peer": 22.666666666666668,
+        "gap": -8.915158825894654
+      },
+      "深沟率": {
+        "business": 4.101326899879373,
+        "peer": 8.0,
+        "gap": -3.898673100120627
+      }
+    },
+    "4年级": {
+      "加微率": {
+        "business": 77.28842832469776,
+        "peer": 84.0,
+        "gap": -6.711571675302238
+      },
+      "删除率": {
+        "business": 8.808290155440414,
+        "peer": 13.833333333333334,
+        "gap": -5.02504317789292
+      },
+      "App登录率": {
+        "business": 19.34369602763385,
+        "peer": 25.833333333333332,
+        "gap": -6.489637305699482
+      },
+      "摸底测覆盖率": {
+        "business": 10.276338514680484,
+        "peer": 14.0,
+        "gap": -3.723661485319516
+      },
+      "激活率": {
+        "business": 46.50259067357513,
+        "peer": 59.666666666666664,
+        "gap": -13.164075993091537
+      },
+      "破冰率": {
+        "business": 12.521588946459413,
+        "peer": 19.833333333333332,
+        "gap": -7.311744386873919
+      },
+      "深沟率": {
+        "business": 3.3678756476683938,
+        "peer": 5.833333333333333,
+        "gap": -2.4654576856649393
+      }
+    },
+    "5年级": {
+      "加微率": {
+        "business": 83.3029197080292,
+        "peer": 80.16666666666667,
+        "gap": 3.1362530413625223
+      },
+      "删除率": {
+        "business": 9.306569343065693,
+        "peer": 13.333333333333334,
+        "gap": -4.026763990267641
+      },
+      "App登录率": {
+        "business": 16.514598540145986,
+        "peer": 25.0,
+        "gap": -8.485401459854014
+      },
+      "摸底测覆盖率": {
+        "business": 9.032846715328468,
+        "peer": 14.333333333333334,
+        "gap": -5.300486618004866
+      },
+      "激活率": {
+        "business": 46.98905109489051,
+        "peer": 53.833333333333336,
+        "gap": -6.844282238442823
+      },
+      "破冰率": {
+        "business": 10.401459854014599,
+        "peer": 20.5,
+        "gap": -10.098540145985401
+      },
+      "深沟率": {
+        "business": 2.8284671532846715,
+        "peer": 7.0,
+        "gap": -4.171532846715328
+      }
+    }
+  },
+  "counts": {
+    "business": 9845.0,
+    "peer": 3000.0
+  },
+  "members": {
+    "business": [
+      "史春晶",
+      "崔国锋"
+    ],
+    "peer": [
+      "学部组（其余学科组）"
+    ]
+  },
+  "subject": "阅读",
+  "warnings": [],
+  "ready": true,
+  "insights": [
+    "🔴 今日落后最大项：破冰率（商务组 落后 7.7pp）",
+    "今日商务组无领先指标"
+  ],
+  "baseline": null,
+  "text": "**📊 商务组 PK 299组 · 课前**\n期次：冬7期 ｜ 数据截至 T-1\n\n**总计**\n\n- **加微率**：商务组 80.2% VS 299组 80.3%\n- **删除率**：商务组 10.5% VS 299组 16.5%\n- **App登录率**：商务组 20.2% VS 299组 24.7%\n- **摸底测覆盖率**：商务组 12.7% VS 299组 15.8%\n- **激活率**：商务组 49.8% VS 299组 52.3%\n- **破冰率**：商务组 13.2% VS 299组 20.9%\n- **深沟率**：商务组 4.0% VS 299组 7.2%\n\n🔴 今日落后最大项：破冰率（商务组 落后 7.7pp）\n\n今日商务组无领先指标\n\n![总计对比表](pk_907cd84d6e_d6_total.png)\n\n**分年级明细**\n![分年级对比表](pk_907cd84d6e_d6_grades.png)\n\n**电话拨打对比**\n![电话拨打对比表](phone_907cd84d6e_cumulative.png)\n\n**分年级下辅导**\n![分年级下辅导](pk_907cd84d6e_d6_tutor.png)\n\n**分渠道**\n![分渠道](pk_907cd84d6e_d6_channel.png)",
+  "image_path": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6.png",
+  "image_paths": {
+    "total": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6_total.png",
+    "grades": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6_grades.png",
+    "tutor": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6_tutor.png",
+    "channel": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6_channel.png",
+    "phone": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/phone_907cd84d6e_cumulative.png"
+  },
+  "html_path": "/Users/tal/WorkBuddy/0yuan-dashboard/site/report/2026-12-22/pk/pk_907cd84d6e_d6.html",
+  "phone": {
+    "period": "冬7期",
+    "source_date": "2026-12-22",
+    "mode": "cumulative",
+    "groups": {
+      "business": {
+        "rows": 19,
+        "enrollment": 9842,
+        "counts": {
+          "oa_dial": 148,
+          "oa_connect": 52,
+          "wecom_dial": 163,
+          "wecom_connect": 5
+        },
+        "rates": {
+          "oa_dial": 1.5037593984962405,
+          "oa_connect": 0.5283478967689494,
+          "wecom_dial": 1.65616744564113,
+          "wecom_connect": 0.05080268238162975
+        }
+      },
+      "peer": {
+        "rows": 10,
+        "enrollment": 2996,
+        "counts": {
+          "oa_dial": 836,
+          "oa_connect": 236,
+          "wecom_dial": 1115,
+          "wecom_connect": 110
+        },
+        "rates": {
+          "oa_dial": 27.903871829105473,
+          "oa_connect": 7.87716955941255,
+          "wecom_dial": 37.21628838451269,
+          "wecom_connect": 3.671562082777036
+        }
+      },
+      "shi": {
+        "rows": 9,
+        "enrollment": 4590,
+        "counts": {
+          "oa_dial": 105,
+          "oa_connect": 51,
+          "wecom_dial": 27,
+          "wecom_connect": 2
+        },
+        "rates": {
+          "oa_dial": 2.287581699346405,
+          "oa_connect": 1.1111111111111112,
+          "wecom_dial": 0.5882352941176471,
+          "wecom_connect": 0.04357298474945534
+        }
+      },
+      "cui": {
+        "rows": 10,
+        "enrollment": 5252,
+        "counts": {
+          "oa_dial": 43,
+          "oa_connect": 1,
+          "wecom_dial": 136,
+          "wecom_connect": 3
+        },
+        "rates": {
+          "oa_dial": 0.8187357197258187,
+          "oa_connect": 0.01904036557501904,
+          "wecom_dial": 2.5894897182025893,
+          "wecom_connect": 0.05712109672505712
+        }
+      }
+    },
+    "grades": {
+      "1年级": {
+        "business": {
+          "rows": 5,
+          "enrollment": 2886,
+          "counts": {
+            "oa_dial": 46,
+            "oa_connect": 24,
+            "wecom_dial": 2,
+            "wecom_connect": 1
+          },
+          "rates": {
+            "oa_dial": 1.593901593901594,
+            "oa_connect": 0.8316008316008316,
+            "wecom_dial": 0.0693000693000693,
+            "wecom_connect": 0.03465003465003465
+          }
+        },
+        "peer": {
+          "rows": 2,
+          "enrollment": 598,
+          "counts": {
+            "oa_dial": 290,
+            "oa_connect": 100,
+            "wecom_dial": 254,
+            "wecom_connect": 15
+          },
+          "rates": {
+            "oa_dial": 48.49498327759197,
+            "oa_connect": 16.722408026755854,
+            "wecom_dial": 42.474916387959865,
+            "wecom_connect": 2.508361204013378
+          }
+        },
+        "shi": {
+          "rows": 2,
+          "enrollment": 1133,
+          "counts": {
+            "oa_dial": 46,
+            "oa_connect": 24,
+            "wecom_dial": 1,
+            "wecom_connect": 1
+          },
+          "rates": {
+            "oa_dial": 4.060017652250662,
+            "oa_connect": 2.118270079435128,
+            "wecom_dial": 0.088261253309797,
+            "wecom_connect": 0.088261253309797
+          }
+        },
+        "cui": {
+          "rows": 3,
+          "enrollment": 1753,
+          "counts": {
+            "oa_dial": 0,
+            "oa_connect": 0,
+            "wecom_dial": 1,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 0.0,
+            "oa_connect": 0.0,
+            "wecom_dial": 0.05704506560182544,
+            "wecom_connect": 0.0
+          }
+        }
+      },
+      "2年级": {
+        "business": {
+          "rows": 4,
+          "enrollment": 1883,
+          "counts": {
+            "oa_dial": 36,
+            "oa_connect": 12,
+            "wecom_dial": 1,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 1.9118428040361126,
+            "oa_connect": 0.6372809346787042,
+            "wecom_dial": 0.053106744556558685,
+            "wecom_connect": 0.0
+          }
+        },
+        "peer": {
+          "rows": 2,
+          "enrollment": 600,
+          "counts": {
+            "oa_dial": 93,
+            "oa_connect": 34,
+            "wecom_dial": 209,
+            "wecom_connect": 20
+          },
+          "rates": {
+            "oa_dial": 15.5,
+            "oa_connect": 5.666666666666667,
+            "wecom_dial": 34.833333333333336,
+            "wecom_connect": 3.3333333333333335
+          }
+        },
+        "shi": {
+          "rows": 2,
+          "enrollment": 989,
+          "counts": {
+            "oa_dial": 26,
+            "oa_connect": 12,
+            "wecom_dial": 0,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 2.62891809908999,
+            "oa_connect": 1.2133468149646107,
+            "wecom_dial": 0.0,
+            "wecom_connect": 0.0
+          }
+        },
+        "cui": {
+          "rows": 2,
+          "enrollment": 894,
+          "counts": {
+            "oa_dial": 10,
+            "oa_connect": 0,
+            "wecom_dial": 1,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 1.1185682326621924,
+            "oa_connect": 0.0,
+            "wecom_dial": 0.11185682326621924,
+            "wecom_connect": 0.0
+          }
+        }
+      },
+      "3年级": {
+        "business": {
+          "rows": 4,
+          "enrollment": 1659,
+          "counts": {
+            "oa_dial": 28,
+            "oa_connect": 12,
+            "wecom_dial": 44,
+            "wecom_connect": 4
+          },
+          "rates": {
+            "oa_dial": 1.6877637130801688,
+            "oa_connect": 0.7233273056057866,
+            "wecom_dial": 2.652200120554551,
+            "wecom_connect": 0.24110910186859555
+          }
+        },
+        "peer": {
+          "rows": 2,
+          "enrollment": 599,
+          "counts": {
+            "oa_dial": 96,
+            "oa_connect": 28,
+            "wecom_dial": 225,
+            "wecom_connect": 25
+          },
+          "rates": {
+            "oa_dial": 16.026711185308848,
+            "oa_connect": 4.674457429048414,
+            "wecom_dial": 37.56260434056761,
+            "wecom_connect": 4.173622704507513
+          }
+        },
+        "shi": {
+          "rows": 2,
+          "enrollment": 802,
+          "counts": {
+            "oa_dial": 28,
+            "oa_connect": 12,
+            "wecom_dial": 5,
+            "wecom_connect": 1
+          },
+          "rates": {
+            "oa_dial": 3.491271820448878,
+            "oa_connect": 1.4962593516209477,
+            "wecom_dial": 0.6234413965087282,
+            "wecom_connect": 0.12468827930174564
+          }
+        },
+        "cui": {
+          "rows": 2,
+          "enrollment": 857,
+          "counts": {
+            "oa_dial": 0,
+            "oa_connect": 0,
+            "wecom_dial": 39,
+            "wecom_connect": 3
+          },
+          "rates": {
+            "oa_dial": 0.0,
+            "oa_connect": 0.0,
+            "wecom_dial": 4.550758459743291,
+            "wecom_connect": 0.3500583430571762
+          }
+        }
+      },
+      "4年级": {
+        "business": {
+          "rows": 4,
+          "enrollment": 2317,
+          "counts": {
+            "oa_dial": 0,
+            "oa_connect": 0,
+            "wecom_dial": 76,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 0.0,
+            "oa_connect": 0.0,
+            "wecom_dial": 3.280103582218386,
+            "wecom_connect": 0.0
+          }
+        },
+        "peer": {
+          "rows": 2,
+          "enrollment": 600,
+          "counts": {
+            "oa_dial": 200,
+            "oa_connect": 49,
+            "wecom_dial": 183,
+            "wecom_connect": 23
+          },
+          "rates": {
+            "oa_dial": 33.333333333333336,
+            "oa_connect": 8.166666666666666,
+            "wecom_dial": 30.5,
+            "wecom_connect": 3.8333333333333335
+          }
+        },
+        "shi": {
+          "rows": 2,
+          "enrollment": 1119,
+          "counts": {
+            "oa_dial": 0,
+            "oa_connect": 0,
+            "wecom_dial": 21,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 0.0,
+            "oa_connect": 0.0,
+            "wecom_dial": 1.876675603217158,
+            "wecom_connect": 0.0
+          }
+        },
+        "cui": {
+          "rows": 2,
+          "enrollment": 1198,
+          "counts": {
+            "oa_dial": 0,
+            "oa_connect": 0,
+            "wecom_dial": 55,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 0.0,
+            "oa_connect": 0.0,
+            "wecom_dial": 4.590984974958264,
+            "wecom_connect": 0.0
+          }
+        }
+      },
+      "5年级": {
+        "business": {
+          "rows": 2,
+          "enrollment": 1097,
+          "counts": {
+            "oa_dial": 38,
+            "oa_connect": 4,
+            "wecom_dial": 40,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 3.463992707383774,
+            "oa_connect": 0.3646308113035551,
+            "wecom_dial": 3.6463081130355515,
+            "wecom_connect": 0.0
+          }
+        },
+        "peer": {
+          "rows": 2,
+          "enrollment": 599,
+          "counts": {
+            "oa_dial": 157,
+            "oa_connect": 25,
+            "wecom_dial": 244,
+            "wecom_connect": 27
+          },
+          "rates": {
+            "oa_dial": 26.21035058430718,
+            "oa_connect": 4.173622704507513,
+            "wecom_dial": 40.73455759599332,
+            "wecom_connect": 4.507512520868113
+          }
+        },
+        "shi": {
+          "rows": 1,
+          "enrollment": 547,
+          "counts": {
+            "oa_dial": 5,
+            "oa_connect": 3,
+            "wecom_dial": 0,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 0.9140767824497258,
+            "oa_connect": 0.5484460694698354,
+            "wecom_dial": 0.0,
+            "wecom_connect": 0.0
+          }
+        },
+        "cui": {
+          "rows": 1,
+          "enrollment": 550,
+          "counts": {
+            "oa_dial": 33,
+            "oa_connect": 1,
+            "wecom_dial": 40,
+            "wecom_connect": 0
+          },
+          "rates": {
+            "oa_dial": 6.0,
+            "oa_connect": 0.18181818181818182,
+            "wecom_dial": 7.2727272727272725,
+            "wecom_connect": 0.0
+          }
+        }
+      }
+    },
+    "totals": {
+      "oa_dial": {
+        "business": 1.5037593984962405,
+        "peer": 27.903871829105473,
+        "gap": -26.400112430609234
+      },
+      "oa_connect": {
+        "business": 0.5283478967689494,
+        "peer": 7.87716955941255,
+        "gap": -7.348821662643601
+      },
+      "wecom_dial": {
+        "business": 1.65616744564113,
+        "peer": 37.21628838451269,
+        "gap": -35.560120938871556
+      },
+      "wecom_connect": {
+        "business": 0.05080268238162975,
+        "peer": 3.671562082777036,
+        "gap": -3.6207594003954062
+      }
+    },
+    "has_both_groups": true,
+    "warnings": [
+      "44条教学组名称为空的记录按“其余教学组”口径归入学部组"
+    ]
+  }
+}
