@@ -9854,6 +9854,7 @@ function renderFullFunnelGradeTeacher(records, COLS) {
     Object.values(gradeMap[g]).forEach(function(m) {
       var base = m.在班人次;
       m.加微率 = safeDiv(m.加微人次, base); m.加微率加过 = safeDiv(m.加过微人次, base);
+      m.删除率 = safeDiv(m.加过微人次 - m.加微人次, base);
       m.app登录率 = safeDiv(m.app登录人次, base);
       m.摸底测覆盖率 = safeDiv(m.摸底测覆盖人次, base);
       m.激活率 = safeDiv(m.课前激活人次, base);
